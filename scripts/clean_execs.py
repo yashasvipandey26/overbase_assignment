@@ -48,3 +48,31 @@ clean_df.to_csv(cleaned_path, index=False)
 
 print(f"Senior executives retained: {len(clean_df)}")
 print(f"Saved to: {cleaned_path}")
+
+
+#2  Assign seniority score (lower = more senior)
+def seniority_score(title):
+    title = title.lower()
+    if "ceo" in title or "founder" in title:
+        return 1
+    if "chief" in title:
+        return 2
+    if "president" in title or "coo" in title:
+        return 3
+    if "vice president" in title or "vp" in title:
+        return 4
+    return 5
+
+clean_df["seniority_score"] = clean_df["Title"].apply(seniority_score)
+
+# Sort by seniority
+clean_df = clean_df.sort_values("seniority_score")
+
+# Select top 50 executives
+final_df = clean_df.head(50)
+
+# Save final list
+final_df.to_csv(cleaned_path, index=False)
+
+print(f"Final executives selected: {len(final_df)}")
+print(f"Saved to: {cleaned_path}")
